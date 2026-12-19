@@ -1,0 +1,32 @@
+.about {
+  background: var(--bg-soft);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-cards {
+  display: grid;
+  gap: 20px;
+
+  h3 {
+    font-size: 1.12rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: var(--text-dim);
+    font-size: 0.97rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}

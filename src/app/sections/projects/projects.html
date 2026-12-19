@@ -1,0 +1,45 @@
+<section id="proyectos" class="projects">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-kicker">Proyectos</span>
+      <h2 class="section-title">Lo que he <span class="accent-text">construido</span></h2>
+      <p class="section-lead">
+        Código real, trabajo en equipo y problemas resueltos. Cada proyecto cuenta una parte de la
+        historia.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.name) {
+        <article class="card project reveal" [class.featured]="project.featured">
+          @if (project.featured) {
+            <span class="badge">Proyecto destacado</span>
+          }
+          <h3>{{ project.name }}</h3>
+          <p class="tagline">{{ project.tagline }}</p>
+          <p class="description">{{ project.description }}</p>
+
+          @if (project.bullets.length) {
+            <ul>
+              @for (bullet of project.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          }
+
+          @if (project.tech.length) {
+            <div class="chips">
+              @for (tech of project.tech; track tech) {
+                <span class="chip">{{ tech }}</span>
+              }
+            </div>
+          }
+
+          <a class="repo-link" [href]="project.repo" target="_blank" rel="noopener">
+            Ver en GitHub →
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

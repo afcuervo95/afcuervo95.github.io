@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 100px;
+  background:
+    radial-gradient(800px 400px at 85% 10%, rgba(29, 78, 216, 0.06), transparent 70%),
+    radial-gradient(600px 400px at 5% 90%, rgba(15, 42, 74, 0.05), transparent 70%);
+}
+
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-hello {
+  font-size: 1.02rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  color: var(--text-dim);
+  font-weight: 600;
+  margin: 10px 0 18px;
+}
+
+.hero-tagline {
+  color: var(--text-dim);
+  font-size: 1.06rem;
+  max-width: 540px;
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 0 40px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--navy);
+  }
+
+  span {
+    color: var(--text-faint);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ---------- Monograma ---------- */
+
+.hero-art {
+  display: flex;
+  justify-content: center;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: clamp(210px, 24vw, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 8vw, 6.4rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text {
+    order: 2;
+  }
+
+  .hero-art {
+    order: 1;
+  }
+
+  .hero-tagline {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+}

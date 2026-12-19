@@ -1,0 +1,39 @@
+<section id="habilidades" class="skills">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-kicker">Habilidades</span>
+      <h2 class="section-title">Mi caja de <span class="accent-text">herramientas</span></h2>
+      <p class="section-lead">
+        Tecnologías con las que trabajo día a día y conocimientos aplicados en proyectos reales.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      @for (group of groups; track group.title) {
+        <article class="card reveal">
+          <h3>{{ group.title }}</h3>
+          <div class="chips">
+            @for (item of group.items; track item) {
+              <span class="chip">{{ item }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="skills-note reveal">
+      <strong>Transparencia:</strong> Angular, TypeScript y pruebas automatizadas los apliqué
+      construyendo módulos completos en TURIPAT; Node.js, Express y MongoDB los conozco por
+      participación en ese mismo proyecto (nivel en formación).
+    </p>
+
+    <div class="soft reveal">
+      <h3>Competencias personales</h3>
+      <div class="chips">
+        @for (skill of softSkills; track skill) {
+          <span class="chip chip-soft">{{ skill }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+.skills {
+  background: var(--bg-soft);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  h3 {
+    font-size: 1.08rem;
+    margin-bottom: 16px;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-soft {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-dim);
+}
+
+.skills-note {
+  margin-top: 30px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-dim);
+  font-size: 0.93rem;
+
+  strong {
+    color: var(--accent-dark);
+  }
+}
+
+.soft {
+  margin-top: 40px;
+
+  h3 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

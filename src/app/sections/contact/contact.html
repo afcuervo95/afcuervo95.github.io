@@ -1,0 +1,29 @@
+<section id="contacto" class="contact">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div class="contact-intro">
+        <span class="section-kicker">Contacto</span>
+        <h2 class="section-title">¿Construimos algo <span class="accent-text">juntos</span>?</h2>
+        <p>
+          Estoy abierto a oportunidades de desarrollo de software, prácticas profesionales y
+          proyectos colaborativos. Escríbeme y conversemos.
+        </p>
+        <a class="btn btn-primary" href="mailto:cuervoandres95@gmail.com"> Enviarme un correo </a>
+      </div>
+
+      <ul class="contact-links">
+        @for (link of links; track link.label) {
+          <li>
+            <a [href]="link.href" target="_blank" rel="noopener">
+              <span class="icon">{{ link.icon }}</span>
+              <span class="text">
+                <small>{{ link.label }}</small>
+                <strong>{{ link.value }}</strong>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

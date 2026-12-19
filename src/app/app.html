@@ -1,0 +1,43 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <a class="brand" href="#inicio" (click)="closeMenu()">
+      <span class="brand-mono" aria-hidden="true">AC</span>
+      <span>Andres <strong>Cuervo</strong></span>
+    </a>
+
+    <button
+      class="menu-btn"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Abrir menú de navegación"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen()">
+      @for (item of navItems; track item.href) {
+        <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+      }
+      <a class="btn btn-primary nav-cta" href="#contacto" (click)="closeMenu()">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <app-hero />
+  <app-about />
+  <app-experience />
+  <app-skills />
+  <app-projects />
+  <app-contact />
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>
+      © {{ year }} <strong>Andres Cuervo</strong> · Desarrollador de Software · Pereira, Risaralda
+    </p>
+    <p class="made">Hecho con Angular · Pasión por el código que sirve a la gente</p>
+  </div>
+</footer>

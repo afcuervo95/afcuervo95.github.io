@@ -1,0 +1,209 @@
+/* ============================================================
+   Portafolio · Design tokens & global styles
+   Estilo: claro, profesional y sobrio (azul marino + gris)
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f7fa;
+  --bg-card: #ffffff;
+  --line: #e2e8f0;
+
+  --text: #1e293b;
+  --text-dim: #475569;
+  --text-faint: #64748b;
+
+  --navy: #0f2a4a;
+  --navy-deep: #0a1f38;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #eff4ff;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 42px rgba(15, 42, 74, 0.12);
+
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora', var(--font);
+
+  --container: 1120px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.container {
+  width: min(var(--container), 92%);
+  margin-inline: auto;
+}
+
+section {
+  padding: clamp(64px, 9vw, 104px) 0;
+  scroll-margin-top: 80px;
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+h2.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+
+  &::before {
+    content: '';
+    width: 26px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+}
+
+.section-lead {
+  color: var(--text-dim);
+  max-width: 640px;
+  font-size: 1.05rem;
+  margin-bottom: 44px;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &.btn-primary {
+    background: var(--navy);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 42, 74, 0.25);
+  }
+
+  &.btn-primary:hover {
+    background: var(--navy-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(15, 42, 74, 0.32);
+  }
+
+  &.btn-ghost {
+    border-color: var(--line);
+    color: var(--navy);
+    background: var(--bg);
+  }
+
+  &.btn-ghost:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Cards & chips ---------- */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: rgba(29, 78, 216, 0.35);
+    box-shadow: var(--shadow);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(29, 78, 216, 0.18);
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
